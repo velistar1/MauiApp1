@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+            <Label Text="Генератор паролей" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="Black"/>
+
+            <Border Padding="10" 
+                    HorizontalOptions="Fill" 
+                    MinimumHeightRequest="50" 
+                    StrokeThickness="0" 
+                    BackgroundColor="Black">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <Label x:Name="PasswordLabel"
+                       Text="Сгенерируйте пароль"
+                       FontSize="20"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"
+                       TextColor="White"/>
+            </Border>
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="10">
+                <Border
+                    Stroke="Gray">
+                    <Border.StrokeShape>
+                        <RoundRectangle
+                            CornerRadius="10"/>
+                    </Border.StrokeShape>
+                    
+                    <Button Text="Копировать"
+                            Clicked="OnCopyClicked"
+                            BackgroundColor="White"
+                            TextColor="Black"/>
+                </Border>
+                <Border
+                    Stroke="Gray">
+                    <Border.StrokeShape>
+                        <RoundRectangle
+                            CornerRadius="10"/>
+                    </Border.StrokeShape>
+                    <Button Text="Сгенерировать"
+                            Clicked="OnGenerateClicked"
+                            BackgroundColor="White"
+                            TextColor="Black"/>
+                </Border>
+                </HorizontalStackLayout>
+            <Label Text="Длина пароля"
+                   TextColor="Black"
+                   FontSize="12"/>
+            
+            <Slider x:Name="LengthSlider"
+                    Minimum="4"
+                    Maximum="64"
+                    Value="16" 
+                    ValueChanged="OnLengthChanged" 
+                    MinimumTrackColor="Black" 
+                    MaximumTrackColor="Gray"/>
+            
+            <Label x:Name="LengthLabel" 
+                   Text="16" 
+                   HorizontalOptions="Center" 
+                   FontSize="16" 
+                   FontAttributes="Bold" 
+                   TextColor="Black"/>
+
+            <VerticalStackLayout Spacing="5">
+                <HorizontalStackLayout Spacing="5">
+                    <CheckBox x:Name="UpperCheck"
+                              IsChecked="False"
+                              Color="Black"/>
+                    <Label Text="Заглавные (A-Z)"
+                           VerticalOptions="Center"
+                           TextColor="Black"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="5">
+                    <CheckBox x:Name="LowerCheck"
+                              IsChecked="False"
+                              Color="Black"/>
+                    <Label Text="Строчные (a-z)"
+                           VerticalOptions="Center"
+                           TextColor="Black"/>
+                    
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Spacing="5">
+                    <CheckBox x:Name="DigitCheck"
+                              IsChecked="False"
+                              Color="Black"/>
+                    <Label Text="Цифры (0-9)"
+                           VerticalOptions="Center"
+                           TextColor="Black"/>
+                    
+                </HorizontalStackLayout>
+                
+                <HorizontalStackLayout Spacing="5">
+                    
+                    <CheckBox x:Name="SymbolCheck"
+                              IsChecked="False"
+                              Color="Black"/>
+                    
+                    <Label Text="Символы (!@#$)"
+                           VerticalOptions="Center"
+                           TextColor="Black"/>
+                    
+                </HorizontalStackLayout>
+                
+                <HorizontalStackLayout Spacing="5">
+                    
+                    <CheckBox x:Name="AmbiguousCheck"
+                              IsChecked="False"
+                              Color="Black"/>
+                    
+                    <Label Text="Без похожих символов"
+                           VerticalOptions="Center"
+                           TextColor="Black"/>
+                    
+                </HorizontalStackLayout>
+                
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout x:Name="HistorySection"
+                                 IsVisible="False"
+                                 Spacing="5" 
+                                 Margin="0,10,0,0">
+                
+                <Label Text="История паролей" 
+                       TextColor="Gray" 
+                       FontSize="12"/>
+                
+                <CollectionView x:Name="HistoryList">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}"
+                                   TextColor="Black" 
+                                   Padding="0,5"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
